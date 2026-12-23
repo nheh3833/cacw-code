@@ -4619,29 +4619,29 @@ def experiment_leaf_shakespeare(num_clients,users,lr1=0.01, decay_val=1e-4):
         set_seed(seed)
         if(ifteset==1):
             set_seed(seed)
-            arr9.append(fedrep_train(clients_data, testloader, batch, model, lr))
+            #arr9.append(fedrep_train(clients_data, testloader, batch, model, lr))
             set_seed(seed)
-            arr92.append(fedrep_train(clients_data, testloader, batch, model, lr,participation_rate=p))
-            set_seed()
+            #arr92.append(fedrep_train(clients_data, testloader, batch, model, lr,participation_rate=p))
+            set_seed(seed)
             arr10.append(our_approach_partial_participation(clients_data,testloader,batch,model,lr,do_print="no",do_reg="yes",p=p))
             set_seed(seed)
-            arr02.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no",do_pca="yes"))
+            #arr02.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no",do_pca="yes"))
             set_seed(seed)
-            arr7.append(ditto_train(clients_data,testloader,batch,model,lr,lam=0.05))
+            #arr7.append(ditto_train(clients_data,testloader,batch,model,lr,lam=0.05))
             set_seed(seed)
-            arr2.append(feddisco_gradient_approach(clients_data,testloader,batch,model,lr))
+            #arr2.append(feddisco_gradient_approach(clients_data,testloader,batch,model,lr))
             # 1. Our Approach (No cluster)
             set_seed(seed)
-            arr0.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no"))
+            #arr0.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no"))
             # print(f"arr01: {arr01}") # Added this in case you want to print it too
             # 2. Our Approach pca no reg
             # 2. Our Approach reg no pca
             set_seed(seed)
             start = time.time()
-            arr03.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no",do_reg="yes"))
+            #arr03.append(our_approach(clients_data, testloader, batch, model, lr, do_print="no",do_reg="yes"))
             time03.append(time.time() - start)
             start = time.time()
-            arr3.append(only_my_data_approach(clients_data, testloader, batch, model, lr))
+            #arr3.append(only_my_data_approach(clients_data, testloader, batch, model, lr))
             time3.append(time.time() - start)
             # 4. Oracle Approach
             set_seed(seed)
@@ -4650,14 +4650,14 @@ def experiment_leaf_shakespeare(num_clients,users,lr1=0.01, decay_val=1e-4):
             # 5. Fed Cluster Algo
             set_seed(seed)
             start = time.time()
-            arr5.append(fed_cluster_algo(clients_data, testloader, batch, "lstm", lr, 1))
+            #arr5.append(fed_cluster_algo(clients_data, testloader, batch, "lstm", lr, 1))
             time5.append(time.time() - start)
 
 
             # 6. FedAmp Train
             set_seed(seed)
             start = time.time()
-            arr6.append(fedamp_train(clients_data, testloader, batch, "lstm", lr))
+            #arr6.append(fedamp_train(clients_data, testloader, batch, "lstm", lr))
             time6.append(time.time() - start)
 
         num_seeds = len(seeds)
